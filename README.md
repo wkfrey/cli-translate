@@ -1,9 +1,30 @@
 # cli-translate
 
-Local translation proxy backed by **Claude Code CLI** (`claude -p`), billed
-against the Max subscription instead of API pay-per-token. Intended as the
-backend for a Chrome extension (immersive-translate style); the extension is
-not built yet.
+Immersive-translate-style bilingual page translation, backed by **Claude Code
+CLI** (`claude -p`) so it bills the Max subscription instead of API
+pay-per-token. Two parts:
+
+- `server.py` — local translation proxy (this machine / WSL)
+- `extension/` — Chrome MV3 extension (toolbar-click bilingual overlay)
+
+## Chrome extension
+
+Load: `chrome://extensions` → 開發人員模式 → 載入未封裝 → pick `extension/`.
+Start `server.py` first, then click the toolbar icon on any http(s) page:
+each paragraph gets its translation appended below it (blue left border);
+click again to remove. Progress badge bottom-right.
+
+- Segments = innermost block elements (`p, h1-h6, li, blockquote, td, …`),
+  batched 10/request, 3 batches in flight, rendered progressively.
+- Fetch runs in the service worker so page CSP can't block it.
+- Windows Chrome → WSL server works out of the box (WSL2 localhost forwarding).
+- Language/server are constants at the top of `content.js` / `background.js`
+  (`TARGET = "zh-TW"`, port 8791) — no options UI yet.
+
+Tests: `node test/dom_test.js` (jsdom, mock transport — collection, batching,
+render, toggle). `test/test.html` is a manual end-to-end page: with the server
+running, open it in Chrome (no extension needed; content.js falls back to
+direct fetch outside extension context).
 
 ## Run
 
@@ -54,7 +75,7 @@ Conclusions baked into the design:
   deleting rows from `cache.sqlite3`.
 - Quota: each batch = 1 "message" against the Max 5-hour rolling window.
   Batching keeps typical browsing well within Max limits.
-- TODO: Chrome extension (collect visible text nodes → chunk into ~8–15
-  segment batches → parallel POST → overlay translations).
+- TODO: extension options UI (target language, server URL, model), skip
+  already-target-language segments, dynamic-content re-translation (MutationObserver).
 - TODO: optional model routing (sonnet for long-form), OpenCC post-pass as a
   hard guarantee against 簡體.

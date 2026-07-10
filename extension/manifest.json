@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "CLI Translate",
+  "version": "0.1.0",
+  "description": "Bilingual page translation via local Claude Code CLI proxy (127.0.0.1:8791)",
+  "action": {
+    "default_title": "翻譯此頁（再按一次移除）"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8791/*"]
+}
