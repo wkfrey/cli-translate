@@ -2,5 +2,6 @@ cache.sqlite3
 server.log
 nohup.out
 __pycache__/
-test/node_modules/
-test/package-lock.json
+node_modules/
+*.log
+package-lock.json

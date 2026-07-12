@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>CLI Translate 控制台</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 760px;
+    margin: 2em auto;
+    padding: 0 1em 3em;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #fff;
+  }
+  h1 { font-size: 1.4em; margin-bottom: 1em; }
+  h2 { font-size: 1.1em; margin-top: 0; }
+  section {
+    margin-bottom: 1.6em;
+    padding: 1em 1.2em;
+    border: 1px solid rgba(128,128,128,.35);
+    border-radius: 10px;
+  }
+  label { display: block; margin: .5em 0; }
+  .row { display: flex; gap: 1.5em; flex-wrap: wrap; align-items: center; margin-bottom: .6em; }
+  .row label { display: inline-flex; align-items: center; gap: .35em; margin: 0; }
+  input[type="text"], select {
+    padding: .35em .5em;
+    border-radius: 6px;
+    border: 1px solid rgba(128,128,128,.5);
+    background: transparent;
+    color: inherit;
+    min-width: 14em;
+  }
+  .page-card {
+    border: 1px solid rgba(128,128,128,.35);
+    border-radius: 8px;
+    padding: .7em .9em;
+    margin-bottom: .7em;
+    cursor: pointer;
+  }
+  .page-card h3 { margin: 0 0 .25em; font-size: 1em; word-break: break-all; }
+  .page-meta { font-size: .85em; opacity: .7; word-break: break-all; }
+  .entries { margin-top: .6em; display: none; border-top: 1px solid rgba(128,128,128,.25); padding-top: .5em; }
+  .entries.open { display: block; }
+  .entry { margin: .5em 0; padding: .4em .6em; background: rgba(128,128,128,.1); border-radius: 6px; cursor: default; }
+  .entry .src { opacity: .75; }
+  .entry .dst { font-weight: 500; margin-top: .15em; }
+  .delete-btn {
+    margin-top: .5em;
+    padding: .3em .7em;
+    border-radius: 6px;
+    border: 1px solid rgba(200,40,40,.5);
+    background: transparent;
+    color: #c62828;
+    cursor: pointer;
+  }
+  .delete-all-btn {
+    padding: .3em .7em;
+    border-radius: 6px;
+    border: 1px solid rgba(200,40,40,.5);
+    background: transparent;
+    color: #c62828;
+    cursor: pointer;
+  }
+  .error-banner {
+    color: #b00020;
+    background: rgba(176,0,32,.08);
+    padding: .6em .8em;
+    border-radius: 8px;
+  }
+  .hint { font-size: .85em; opacity: .65; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #17181a; }
+    .entry { background: rgba(255,255,255,.08); }
+    .error-banner { color: #ff8a80; background: rgba(255,138,128,.12); }
+    .delete-btn, .delete-all-btn { color: #ff8a80; border-color: rgba(255,138,128,.5); }
+  }
+</style>
+</head>
+<body>
+  <h1>CLI Translate 控制台</h1>
+
+  <section id="settings">
+    <h2>設定</h2>
+    <div class="row">
+      <label><input type="radio" name="displayMode" value="bilingual"> 原文＋翻譯</label>
+      <label><input type="radio" name="displayMode" value="translated"> 只有翻譯（滑過顯示原文）</label>
+      <label><input type="radio" name="displayMode" value="pure"> 完全只有翻譯</label>
+    </div>
+    <label>目標語言
+      <select id="target">
+        <option value="zh-TW">zh-TW</option>
+        <option value="zh-CN">zh-CN</option>
+        <option value="en">en</option>
+        <option value="ja">ja</option>
+      </select>
+    </label>
+    <label>Server URL
+      <input type="text" id="server" placeholder="http://127.0.0.1:8791">
+    </label>
+  </section>
+
+  <section id="history">
+    <h2>歷史紀錄</h2>
+    <div class="row">
+      <button type="button" id="refresh-btn">重新整理</button>
+      <button type="button" id="delete-all-btn" class="delete-all-btn">清空全部紀錄</button>
+    </div>
+    <div id="history-status" class="hint"></div>
+    <div id="history-list"></div>
+  </section>
+
+  <script src="console.js"></script>
+</body>
+</html>

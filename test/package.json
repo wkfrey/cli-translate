@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node dom_test.js && node image_overlay_test.js && node hud_test.js && python server_test.py && python detector_pure_test.py"
   },
   "keywords": [],
   "author": "",

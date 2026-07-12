@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "description": "Bilingual page translation via local Claude Code CLI proxy (127.0.0.1:8791)",
   "action": {
-    "default_title": "翻譯此頁（再按一次移除）"
+    "default_title": "開啟 CLI Translate 快捷面板"
   },
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["activeTab", "scripting"],
+  "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["http://127.0.0.1:8791/*"]
 }
